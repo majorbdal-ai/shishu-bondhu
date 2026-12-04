@@ -1,0 +1,4 @@
+body { background: #f0f8ff; text-align: center; font-family: 'Arial', sans-serif; }
+#app { margin-top: 50px; }
+#character { font-size: 100px; }
+#dialogue-box { background: white; padding: 20px; border-radius: 15px; margin: 20px auto; width: 80%; }
