@@ -95,6 +95,7 @@ function startInteraction() {
     }
 
     btn.style.display = 'none';
+    playBackgroundMusic(); // Start background music
     speak("সুস্বাগতম বন্ধু! আমি তোমার বন্ধু। আমি শুনছি, কিছু বলো!");
 
     // Hit detection logic - Improved
