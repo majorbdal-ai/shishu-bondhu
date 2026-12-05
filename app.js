@@ -150,7 +150,13 @@ function startInteraction() {
             const categories = Object.keys(dialogues.word_database);
             const randomCat = categories[Math.floor(Math.random() * categories.length)];
             const randomWord = dialogues.word_database[randomCat][Math.floor(Math.random() * dialogues.word_database[randomCat].length)];
-            response = `বাহ! দারুন শব্দ! চলো একটা নতুন শব্দ শিখি... ${randomWord}। এটা বলো তো!`;
+            const prompts = [
+                `বাহ! দারুন শব্দ! চলো একটা নতুন শব্দ শিখি... ${randomWord}। এটা বলো তো!`,
+                `তুমি খুব ভালো করছো! আরেকটি মজার শব্দ শিখি, ${randomWord}! পারবে বলতে?`,
+                `সাবাস! এবার এই শব্দটি বলো তো, ${randomWord}?`,
+                `দেখি তো এই শব্দটি বলতে পারো কি না: ${randomWord}। বলো তো দেখি!`
+            ];
+            response = prompts[Math.floor(Math.random() * prompts.length)];
         }
 
         // Generate personalized combined response
