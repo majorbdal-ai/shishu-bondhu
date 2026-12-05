@@ -50,9 +50,9 @@ function speak(text, isHit = false) {
     if (selectedVoice) utterance.voice = selectedVoice;
     
     utterance.lang = 'bn-BD';
-    // Slightly more child-friendly pitch and rate
-    utterance.pitch = isHit ? 1.0 : 1.25;
-    utterance.rate = isHit ? 0.75 : 0.9;
+    // Slightly more child-friendly pitch and rate - adjust rate for clarity
+    utterance.pitch = isHit ? 1.0 : 1.1; 
+    utterance.rate = isHit ? 0.6 : 0.7; // Reduced rate even more for maximum clarity
 
     utterance.onend = () => {
         isSpeaking = false;
@@ -150,7 +150,7 @@ function startInteraction() {
             const categories = Object.keys(dialogues.word_database);
             const randomCat = categories[Math.floor(Math.random() * categories.length)];
             const randomWord = dialogues.word_database[randomCat][Math.floor(Math.random() * dialogues.word_database[randomCat].length)];
-            response = `বাহ! দারুন শব্দ! চলো একটা নতুন শব্দ শিখি, ${randomWord}। এটা বলো তো!`;
+            response = `বাহ! দারুন শব্দ! চলো একটা নতুন শব্দ শিখি... ${randomWord}। এটা বলো তো!`;
         }
 
         // Generate personalized combined response
