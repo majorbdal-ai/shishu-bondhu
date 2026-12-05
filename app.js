@@ -5,7 +5,6 @@ let selectedVoice = null;
 // Load voices when they are ready
 window.speechSynthesis.onvoiceschanged = () => {
     const voices = window.speechSynthesis.getVoices();
-    // Prioritize Bengali Female voice
     selectedVoice = voices.find(v => v.lang.includes('bn') && (v.name.toLowerCase().includes('female') || v.name.toLowerCase().includes('girl') || v.name.toLowerCase().includes('mitra'))) || 
                     voices.find(v => v.lang.includes('bn')) || 
                     voices[0];
@@ -26,7 +25,6 @@ function speak(text) {
     const status = document.getElementById('status-indicator');
 
     status.innerText = "কথা বলছে...";
-    // Give some random "listening/speaking" animations
     const animations = ['Wave', 'Yes', 'ThumbsUp'];
     const randomAnim = animations[Math.floor(Math.random() * animations.length)];
     robot.setAttribute('animation-name', randomAnim);
@@ -35,8 +33,8 @@ function speak(text) {
     if (selectedVoice) utterance.voice = selectedVoice;
     
     utterance.lang = 'bn-BD';
-    utterance.pitch = 1.4; // Sweet child-like/female pitch
-    utterance.rate = 0.85; // Slightly slower to be clear and emotional
+    utterance.pitch = 1.4; 
+    utterance.rate = 0.85;
 
     utterance.onend = () => {
         status.innerText = "শুনছে...";
@@ -57,7 +55,7 @@ function startInteraction() {
     }
 
     btn.style.display = 'none';
-    speak("সুস্বাগতম সোনা! আমি তোমার বন্ধু। আমি শুনছি, কিছু বলো!");
+    speak("সুস্বাগতম বন্ধু! আমি তোমার বন্ধু। আমি শুনছি, কিছু বলো!");
 
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     recognition = new SpeechRecognition();
@@ -73,15 +71,19 @@ function startInteraction() {
         const transcript = event.results[event.results.length - 1][0].transcript.toLowerCase();
         console.log("Child said:", transcript);
         
-        let response = "বাহ! দারুণ বলেছো! আমি শুনছি সোনা।";
+        let response = "বাহ! দারুণ বলেছো! আমি শুনছি বন্ধু।";
 
-        // Improved Matching Logic
+        // Advanced Conversational Matching
         if (transcript.includes("হ্যালো") || transcript.includes("ওহে")) {
             response = dialogues.অভিবাদন[Math.floor(Math.random() * dialogues.অভিবাদন.length)];
         } else if (transcript.includes("কেমন আছো") || transcript.includes("কি খবর")) {
-            response = dialogues.প্রশ্ন.কী_করছো;
-        } else if (transcript.includes("খেলবো") || transcript.includes("খেলা")) {
-            response = dialogues.প্রশ্ন.খেলা_খেলা;
+            response = "আমি খুব ভালো আছি বন্ধু! তুমি কি আমার সাথে গল্প করবে?";
+        } else if (transcript.includes("কী করছো")) {
+            response = "আমি তোমার সাথে খেলার অপেক্ষায় আছি! তুমি কি আমার সাথে খেলবে?";
+        } else if (transcript.includes("হ্যাঁ") || transcript.includes("চলো") || transcript.includes("হুম") || transcript.includes("খেলবো")) {
+            response = dialogues.খেলা[Math.floor(Math.random() * dialogues.খেলা.length)];
+        } else if (transcript.includes("না") || transcript.includes("এখন না") || transcript.includes("না খেলবো না")) {
+            response = "আচ্ছা বন্ধু, তোমার যখন মন চাইবে তখনই আমরা খেলবো। এখন তুমি কী করতে চাও?";
         } else if (transcript.includes("বিদায়") || transcript.includes("টাটা")) {
             response = dialogues.বিদায়[Math.floor(Math.random() * dialogues.বিদায়.length)];
         }
@@ -92,13 +94,10 @@ function startInteraction() {
 
     recognition.onerror = (event) => {
         console.warn("Speech recognition error", event.error);
-        if (event.error === 'not-allowed') {
-            box.innerText = "দয়া করে মাইক্রোফোন ব্যবহারের অনুমতি দাও সোনা!";
-        }
     };
 
     recognition.onend = () => {
-        recognition.start(); // Keep listening forever
+        recognition.start(); 
     };
 
     recognition.start();
