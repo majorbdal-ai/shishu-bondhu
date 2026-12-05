@@ -20,6 +20,15 @@ async function init() {
     }
 }
 
+// Update star display
+function updateStars() {
+    const stars = localStorage.getItem('stars') || 0;
+    const starIndicator = document.getElementById('star-indicator');
+    if (starIndicator) {
+        starIndicator.innerText = `⭐ স্টার: ${stars}`;
+    }
+}
+
 // Optimized speak function for more natural voice
 function speak(text, isHit = false, overrideAnim = null) {
     if (isSpeaking) {
@@ -96,6 +105,7 @@ function startInteraction() {
 
     btn.style.display = 'none';
     playBackgroundMusic(); // Start background music
+    updateStars(); // Initialize stars display
     speak("সুস্বাগতম বন্ধু! আমি তোমার বন্ধু। আমি শুনছি, কিছু বলো!");
 
     // Hit detection logic - Improved
@@ -141,7 +151,10 @@ function startInteraction() {
         let response = "";
         
         if (match) {
-            response = match.response;
+            const currentStars = parseInt(localStorage.getItem('stars') || 0) + 1;
+            localStorage.setItem('stars', currentStars);
+            updateStars();
+            response = `${match.response} (তুমি ১টি স্টার পেয়েছো! ✨)`;
         } else {
             // Active Learning: If vague, pick a random word to teach from the database
             const categories = Object.keys(dialogues.word_database);
@@ -161,7 +174,9 @@ function startInteraction() {
         }
 
         // Generate personalized combined response
-        const combinedResponse = `${response}`;
+        const interjections = ["আহা,", "ইশ,", "বাহ,", "ওহ,", "আচ্ছা,", "চলো,", "শোনো,"];
+        const responseWithInterjection = Math.random() > 0.5 ? `${interjections[Math.floor(Math.random() * interjections.length)]} ${response}` : response;
+        const combinedResponse = responseWithInterjection;
 
         box.innerText = combinedResponse;
         recognition.stop();
