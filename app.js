@@ -20,33 +20,39 @@ async function init() {
     }
 }
 
-function speak(text) {
-    if (isSpeaking) return;
+function speak(text, isHit = false) {
+    if (isSpeaking) {
+        window.speechSynthesis.cancel();
+        isSpeaking = false;
+    }
     isSpeaking = true;
 
     const box = document.getElementById('dialogue-box');
     const robot = document.getElementById('robot');
     const status = document.getElementById('status-indicator');
 
-    status.innerText = "কথা বলছে...";
+    status.innerText = isHit ? "ব্যথা পেয়েছে!" : "কথা বলছে...";
     
-    // Random reactive animation while speaking
-    const animations = ['Wave', 'Yes', 'ThumbsUp'];
-    const randomAnim = animations[Math.floor(Math.random() * animations.length)];
-    robot.setAttribute('animation-name', randomAnim);
+    // Animation logic
+    if (isHit) {
+        robot.setAttribute('animation-name', 'Death'); // Sad/Hurt animation
+    } else {
+        const animations = ['Wave', 'Yes', 'ThumbsUp'];
+        const randomAnim = animations[Math.floor(Math.random() * animations.length)];
+        robot.setAttribute('animation-name', randomAnim);
+    }
 
     const utterance = new SpeechSynthesisUtterance(text);
     if (selectedVoice) utterance.voice = selectedVoice;
     
     utterance.lang = 'bn-BD';
-    utterance.pitch = 1.4; 
-    utterance.rate = 0.85;
+    utterance.pitch = isHit ? 1.1 : 1.4; // Deeper pitch when sad
+    utterance.rate = isHit ? 0.8 : 0.85;
 
     utterance.onend = () => {
         isSpeaking = false;
         status.innerText = "শুনছে...";
         robot.setAttribute('animation-name', 'Dance');
-        // Restart recognition if it was stopped
         try { recognition.start(); } catch(e) {}
     };
 
@@ -57,6 +63,7 @@ function startInteraction() {
     const box = document.getElementById('dialogue-box');
     const status = document.getElementById('status-indicator');
     const btn = document.getElementById('start-btn');
+    const robot = document.getElementById('robot');
 
     if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
         box.innerText = "দুঃখিত, এই ব্রাউজারে কথা বলা যাবে না। ক্রোম ব্যবহার করো।";
@@ -65,6 +72,15 @@ function startInteraction() {
 
     btn.style.display = 'none';
     speak("সুস্বাগতম বন্ধু! আমি তোমার বন্ধু। আমি শুনছি, কিছু বলো!");
+
+    // Hit detection logic
+    robot.onclick = () => {
+        const hitResponses = dialogues.আঘাত;
+        const response = hitResponses[Math.floor(Math.random() * hitResponses.length)];
+        box.innerText = response;
+        if (recognition) recognition.stop();
+        speak(response, true);
+    };
 
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     recognition = new SpeechRecognition();
@@ -83,7 +99,7 @@ function startInteraction() {
         const transcript = event.results[event.results.length - 1][0].transcript.toLowerCase();
         console.log("Child said:", transcript);
         
-        let response = "বাহ! দারুণ বলেছো! আমি শুনছি বন্ধু।";
+        let response = dialogues.default[Math.floor(Math.random() * dialogues.default.length)];
 
         // Logic processing
         if (transcript.includes("হ্যালো") || transcript.includes("ওহে")) {
@@ -101,16 +117,8 @@ function startInteraction() {
         }
 
         box.innerText = response;
-        // Stop recognition briefly to avoid the bot hearing itself
         recognition.stop();
         speak(response);
-    };
-
-    recognition.onerror = (event) => {
-        console.warn("Speech recognition error", event.error);
-        if (event.error === 'no-speech') {
-            status.innerText = "আমি শুনছি, বলো সোনা...";
-        }
     };
 
     recognition.onend = () => {
