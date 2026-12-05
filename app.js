@@ -1,8 +1,9 @@
 let recognition;
 let dialogues = {};
 let selectedVoice = null;
+let isSpeaking = false;
 
-// Load voices when they are ready
+// Load voices and prioritize a sweet female Bengali voice
 window.speechSynthesis.onvoiceschanged = () => {
     const voices = window.speechSynthesis.getVoices();
     selectedVoice = voices.find(v => v.lang.includes('bn') && (v.name.toLowerCase().includes('female') || v.name.toLowerCase().includes('girl') || v.name.toLowerCase().includes('mitra'))) || 
@@ -20,11 +21,16 @@ async function init() {
 }
 
 function speak(text) {
+    if (isSpeaking) return;
+    isSpeaking = true;
+
     const box = document.getElementById('dialogue-box');
     const robot = document.getElementById('robot');
     const status = document.getElementById('status-indicator');
 
     status.innerText = "কথা বলছে...";
+    
+    // Random reactive animation while speaking
     const animations = ['Wave', 'Yes', 'ThumbsUp'];
     const randomAnim = animations[Math.floor(Math.random() * animations.length)];
     robot.setAttribute('animation-name', randomAnim);
@@ -37,8 +43,11 @@ function speak(text) {
     utterance.rate = 0.85;
 
     utterance.onend = () => {
+        isSpeaking = false;
         status.innerText = "শুনছে...";
         robot.setAttribute('animation-name', 'Dance');
+        // Restart recognition if it was stopped
+        try { recognition.start(); } catch(e) {}
     };
 
     window.speechSynthesis.speak(utterance);
@@ -65,15 +74,18 @@ function startInteraction() {
 
     recognition.onstart = () => {
         status.innerText = "শুনছে...";
+        box.classList.add('listening');
     };
 
     recognition.onresult = (event) => {
+        if (isSpeaking) return;
+
         const transcript = event.results[event.results.length - 1][0].transcript.toLowerCase();
         console.log("Child said:", transcript);
         
         let response = "বাহ! দারুণ বলেছো! আমি শুনছি বন্ধু।";
 
-        // Advanced Conversational Matching
+        // Logic processing
         if (transcript.includes("হ্যালো") || transcript.includes("ওহে")) {
             response = dialogues.অভিবাদন[Math.floor(Math.random() * dialogues.অভিবাদন.length)];
         } else if (transcript.includes("কেমন আছো") || transcript.includes("কি খবর")) {
@@ -89,15 +101,22 @@ function startInteraction() {
         }
 
         box.innerText = response;
+        // Stop recognition briefly to avoid the bot hearing itself
+        recognition.stop();
         speak(response);
     };
 
     recognition.onerror = (event) => {
         console.warn("Speech recognition error", event.error);
+        if (event.error === 'no-speech') {
+            status.innerText = "আমি শুনছি, বলো সোনা...";
+        }
     };
 
     recognition.onend = () => {
-        recognition.start(); 
+        if (!isSpeaking) {
+            try { recognition.start(); } catch(e) {}
+        }
     };
 
     recognition.start();
