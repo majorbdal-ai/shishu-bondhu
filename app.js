@@ -106,8 +106,14 @@ function startInteraction() {
         box.innerText = response;
         if (recognition) recognition.stop();
         
-        // Trigger specific hit animation
+    // Trigger specific hit animation
+    console.log("Triggering hit animation:", anim);
+    robot.setAttribute('animation-name', anim);
+    
+    // Force a re-render/update if needed by setting it again after a tiny delay
+    setTimeout(() => {
         robot.setAttribute('animation-name', anim);
+    }, 50);
         
         speak(response, true);
     };
@@ -128,6 +134,7 @@ function startInteraction() {
 
         const transcript = event.results[event.results.length - 1][0].transcript.toLowerCase();
         console.log("Child said:", transcript);
+        box.innerText = `শুনেছি: "${transcript}"...`; // Visual feedback for what was heard
         
         // Use fuzzy logic
         const match = findBestMatch(transcript);
