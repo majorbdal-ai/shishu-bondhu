@@ -59,6 +59,21 @@ function speak(text, isHit = false) {
     window.speechSynthesis.speak(utterance);
 }
 
+// Fuzzy logic for matching kid's fragmented speech
+function findBestMatch(transcript) {
+    const keys = Object.keys(dialogues);
+    for (let key of keys) {
+        if (!Array.isArray(dialogues[key])) continue;
+        if (key.split('_').some(part => transcript.includes(part.toLowerCase()))) {
+            return {
+                key: key,
+                response: dialogues[key][Math.floor(Math.random() * dialogues[key].length)]
+            };
+        }
+    }
+    return null;
+}
+
 function startInteraction() {
     const box = document.getElementById('dialogue-box');
     const status = document.getElementById('status-indicator');
@@ -99,26 +114,16 @@ function startInteraction() {
         const transcript = event.results[event.results.length - 1][0].transcript.toLowerCase();
         console.log("Child said:", transcript);
         
-        let response = dialogues.default[Math.floor(Math.random() * dialogues.default.length)];
+        // Use fuzzy logic
+        const match = findBestMatch(transcript);
+        let response = match ? match.response : dialogues.default[Math.floor(Math.random() * dialogues.default.length)];
 
-        // Logic processing
-        if (transcript.includes("হ্যালো") || transcript.includes("ওহে")) {
-            response = dialogues.অভিবাদন[Math.floor(Math.random() * dialogues.অভিবাদন.length)];
-        } else if (transcript.includes("কেমন আছো") || transcript.includes("কি খবর")) {
-            response = "আমি খুব ভালো আছি বন্ধু! তুমি কি আমার সাথে গল্প করবে?";
-        } else if (transcript.includes("কী করছো")) {
-            response = "আমি তোমার সাথে খেলার অপেক্ষায় আছি! তুমি কি আমার সাথে খেলবে?";
-        } else if (transcript.includes("হ্যাঁ") || transcript.includes("চলো") || transcript.includes("হুম") || transcript.includes("খেলবো")) {
-            response = dialogues.খেলা[Math.floor(Math.random() * dialogues.খেলা.length)];
-        } else if (transcript.includes("না") || transcript.includes("এখন না") || transcript.includes("না খেলবো না")) {
-            response = "আচ্ছা বন্ধু, তোমার যখন মন চাইবে তখনই আমরা খেলবো। এখন তুমি কী করতে চাও?";
-        } else if (transcript.includes("বিদায়") || transcript.includes("টাটা")) {
-            response = dialogues.বিদায়[Math.floor(Math.random() * dialogues.বিদায়.length)];
-        }
+        // Generate personalized combined response
+        const combinedResponse = `তুমি বলেছো ${transcript}, দারুণ! ${response}`;
 
-        box.innerText = response;
+        box.innerText = combinedResponse;
         recognition.stop();
-        speak(response);
+        speak(combinedResponse);
     };
 
     recognition.onend = () => {
