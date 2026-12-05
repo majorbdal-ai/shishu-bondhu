@@ -40,7 +40,11 @@ function speak(text, isHit = false) {
     const animations = ['Wave', 'Yes', 'ThumbsUp', 'LookAround', 'Dance'];
     
     const randomAnim = isHit ? hitAnims[Math.floor(Math.random() * hitAnims.length)] : animations[Math.floor(Math.random() * animations.length)];
-    robot.setAttribute('animation-name', randomAnim);
+    // Reset animation to ensure new one plays
+    robot.setAttribute('animation-name', '');
+    setTimeout(() => {
+        robot.setAttribute('animation-name', randomAnim);
+    }, 10);
 
     const utterance = new SpeechSynthesisUtterance(text);
     if (selectedVoice) utterance.voice = selectedVoice;
@@ -108,12 +112,11 @@ function startInteraction() {
         
     // Trigger specific hit animation
     console.log("Triggering hit animation:", anim);
-    robot.setAttribute('animation-name', anim);
-    
-    // Force a re-render/update if needed by setting it again after a tiny delay
+    // Reset animation to ensure new one plays
+    robot.setAttribute('animation-name', '');
     setTimeout(() => {
         robot.setAttribute('animation-name', anim);
-    }, 50);
+    }, 10);
         
         speak(response, true);
     };
