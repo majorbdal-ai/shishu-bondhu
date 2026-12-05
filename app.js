@@ -20,6 +20,7 @@ async function init() {
     }
 }
 
+// Optimized speak function for more natural voice
 function speak(text, isHit = false) {
     if (isSpeaking) {
         window.speechSynthesis.cancel();
@@ -33,21 +34,24 @@ function speak(text, isHit = false) {
 
     status.innerText = isHit ? "ব্যথা পেয়েছে!" : "কথা বলছে...";
     
-    // Animation logic
-    if (isHit) {
-        robot.setAttribute('animation-name', 'Death'); // Sad/Hurt animation
-    } else {
-        const animations = ['Wave', 'Yes', 'ThumbsUp'];
-        const randomAnim = animations[Math.floor(Math.random() * animations.length)];
-        robot.setAttribute('animation-name', randomAnim);
-    }
+    // Animation logic - 5 randomized animations
+    const hitAnims = dialogues.hit_animations || ['Death', 'Flinch', 'Cry', 'Sad', 'Hide'];
+    const animations = ['Wave', 'Yes', 'ThumbsUp', 'LookAround', 'Dance'];
+    
+    // Improved animation logic: Use specific animations for specific hit states
+    // 'Death', 'Flinch', 'Cry', 'Sad', 'Hide' are the animation names in RobotExpressive.glb
+    // Note: RobotExpressive.glb might need specific mapping or name availability,
+    // but the following logic attempts to leverage the available animations if defined.
+    const randomAnim = isHit ? hitAnims[Math.floor(Math.random() * hitAnims.length)] : animations[Math.floor(Math.random() * animations.length)];
+    robot.setAttribute('animation-name', randomAnim);
 
     const utterance = new SpeechSynthesisUtterance(text);
     if (selectedVoice) utterance.voice = selectedVoice;
     
     utterance.lang = 'bn-BD';
-    utterance.pitch = isHit ? 1.1 : 1.4; // Deeper pitch when sad
-    utterance.rate = isHit ? 0.8 : 0.85;
+    // Slightly more child-friendly pitch and rate
+    utterance.pitch = isHit ? 1.0 : 1.25;
+    utterance.rate = isHit ? 0.75 : 0.9;
 
     utterance.onend = () => {
         isSpeaking = false;
@@ -130,10 +134,20 @@ function startInteraction() {
         
         // Use fuzzy logic
         const match = findBestMatch(transcript);
-        let response = match ? match.response : dialogues.default[Math.floor(Math.random() * dialogues.default.length)];
+        let response = "";
+        
+        if (match) {
+            response = match.response;
+        } else {
+            // Active Learning: If vague, pick a random word to teach from the database
+            const categories = Object.keys(dialogues.word_database);
+            const randomCat = categories[Math.floor(Math.random() * categories.length)];
+            const randomWord = dialogues.word_database[randomCat][Math.floor(Math.random() * dialogues.word_database[randomCat].length)];
+            response = `বাহ! দারুন শব্দ! চলো একটা নতুন শব্দ শিখি, '${randomWord}'। এটা বলো তো!`;
+        }
 
         // Generate personalized combined response
-        const combinedResponse = `তুমি বলেছো ${transcript}, দারুণ! ${response}`;
+        const combinedResponse = `${response}`;
 
         box.innerText = combinedResponse;
         recognition.stop();

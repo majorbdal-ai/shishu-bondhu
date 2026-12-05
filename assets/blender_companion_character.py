@@ -80,23 +80,16 @@ def cyl_between(name, a, b, radius, mat, bone=None, vertices=24):
     return remember(o, bone)
 
 # -------------------- Body and outfit --------------------
-# Character stands upright, facing -Y.
 uv("Torso hoodie", (0, 0, 2.05), (0.72, 0.43, 0.78), yellow, "spine")
 uv("Hood behind neck", (0, 0.27, 2.63), (0.49, 0.28, 0.42), yellow, "spine")
 uv("Neck", (0, 0, 2.88), (0.23, 0.22, 0.28), skin, "head")
 uv("Head", (0, -0.015, 3.48), (0.68, 0.57, 0.73), skin, "head")
-# ears
-uv("Left ear", (-0.66, -0.005, 3.48), (0.16, 0.13, 0.22), skin, "head")
-uv("Right ear", (0.66, -0.005, 3.48), (0.16, 0.13, 0.22), skin, "head")
-# eyes: forward-facing
 for side, x in (("L", -0.255), ("R", 0.255)):
     uv(f"{side} eye white", (x, -0.525, 3.60), (0.19, 0.095, 0.235), white, "head")
     uv(f"{side} iris", (x+0.015, -0.609, 3.59), (0.092, 0.045, 0.12), iris, "head")
     uv(f"{side} pupil", (x+0.02, -0.648, 3.59), (0.048, 0.025, 0.075), black, "head")
     uv(f"{side} eye sparkle", (x-0.012, -0.672, 3.64), (0.025, 0.012, 0.03), white, "head")
-# nose and smile
 uv("Small nose", (0, -0.585, 3.38), (0.085, 0.10, 0.075), skin_light, "head")
-# curved smile
 curve = bpy.data.curves.new("Gentle smile curve", 'CURVE')
 curve.dimensions = '3D'
 curve.bevel_depth = 0.018
@@ -112,7 +105,6 @@ bpy.context.collection.objects.link(mouth)
 mouth.data.materials.append(pink)
 remember(mouth, "head")
 
-# Curly hair cap and individual curls
 uv("Hair cap", (0, 0.025, 4.02), (0.68, 0.55, 0.34), hair, "head")
 for row, z in enumerate((3.99, 4.15, 4.27)):
     count = 9 if row < 2 else 7
@@ -120,7 +112,6 @@ for row, z in enumerate((3.99, 4.15, 4.27)):
         x = (i-(count-1)/2)*0.145
         y = -0.30 + 0.035*(i%2)
         uv(f"Hair curl {row}-{i}", (x, y, z + 0.025*math.sin(i*2)), (0.12,0.12,0.13), hair_hi if i%3==0 else hair, "head", 20, 12)
-# overalls bib and straps
 cube_bevel("Overall bib", (0,-0.405,2.30), (0.72,0.16,0.53), blue, 0.09, "spine")
 cube_bevel("Overall left strap", (-0.26,-0.405,2.66), (0.16,0.14,0.48), blue, 0.06, "spine")
 cube_bevel("Overall right strap", (0.26,-0.405,2.66), (0.16,0.14,0.48), blue, 0.06, "spine")
@@ -128,7 +119,6 @@ for x in (-0.26,0.26):
     uv("Overall brass button", (x,-0.50,2.83), (0.055,0.025,0.055), yellow, "spine")
 cube_bevel("Overall pocket", (0,-0.505,2.27), (0.30,0.035,0.20), blue_light, 0.035, "spine")
 
-# Arms, cuffs, hands
 for side, s in (("L",-1),("R",1)):
     shoulder=(s*0.58,0,2.48)
     elbow=(s*0.88,-0.015,2.12)
@@ -140,7 +130,6 @@ for side, s in (("L",-1),("R",1)):
     for j in range(4):
         fx=s*(0.91+j*0.07)
         uv(f"{side} finger {j}", (fx,-0.15,1.57+0.015*(j%2)), (0.045,0.055,0.10), skin, f"{side.lower()}_hand", 16, 10)
-# legs and shoes
 for side, x in (("L",-0.29),("R",0.29)):
     cyl_between(f"{side} overall trouser", (x,0,1.72), (x,-0.015,0.78), 0.22, blue, f"{side.lower()}_leg")
     uv(f"{side} sneaker sole", (x,-0.16,0.28), (0.27,0.43,0.12), sole, f"{side.lower()}_foot")
@@ -175,7 +164,6 @@ for name, head, tail, parent in bones:
     if parent: b.parent=arm_data.edit_bones[parent]
 bpy.ops.object.mode_set(mode='OBJECT')
 
-# Bone-parent each part while preserving its world transform.
 for obj, bone in parts.values():
     if bone and bone in arm.data.bones:
         world = obj.matrix_world.copy()
@@ -184,24 +172,22 @@ for obj, bone in parts.values():
         obj.parent_bone = bone
         obj.matrix_world = world
 
-# -------------------- Simple idle + wave actions --------------------
 def key_pose(frame, bone_name, rot):
     p=arm.pose.bones[bone_name]
     p.rotation_mode='XYZ'
     p.rotation_euler=rot
     p.keyframe_insert(data_path="rotation_euler", frame=frame, group=bone_name)
 
+# -------------------- Simple idle + wave actions --------------------
 scene=bpy.context.scene
 scene.frame_start=1
 scene.frame_end=48
-# Idle: subtle head and torso sway.
 for f, angle in ((1,0.0),(13,0.025),(25,0.0),(37,-0.025),(48,0.0)):
     key_pose(f,"head",(0,angle,0))
     key_pose(f,"spine",(0,0,angle*0.35))
 idle=arm.animation_data.action if arm.animation_data else None
 if idle:
     idle.name="Idle_Gentle_Sway"
-# Wave action on right arm; separate action for easy selection.
 bpy.ops.object.mode_set(mode='OBJECT')
 if arm.animation_data:
     arm.animation_data.action=None
@@ -211,6 +197,26 @@ for f, rot in ((1,(0,0,0)),(12,(-0.35,0,-0.65)),(24,(-0.35,0,0.65)),(36,(-0.35,0
 wave=arm.animation_data.action
 if wave:
     wave.name="Wave_Greeting"
+
+# -------------------- Hit animations --------------------
+def create_hit_action(name, bone_rotations):
+    action = bpy.data.actions.new(name)
+    arm.animation_data.action = action
+    for frame, bone_rot in bone_rotations:
+        for bone, rot in bone_rot.items():
+            key_pose(frame, bone, rot)
+    return action
+
+hit_anims = {
+    "Death": {"head": (0.5, 0, 0), "spine": (0.3, 0, 0)},
+    "Flinch": {"head": (-0.2, 0, 0), "spine": (-0.1, 0, 0)},
+    "Cry": {"head": (0.3, 0, 0), "spine": (0, 0, 0)},
+    "Sad": {"head": (0.2, 0, 0), "spine": (0.1, 0, 0)},
+    "Hide": {"head": (0, 0, 0), "spine": (0, 0, 0), "r_upper_arm": (-1, 0, 1)}
+}
+
+for name, rots in hit_anims.items():
+    create_hit_action(name, [(1, rots), (12, rots), (24, rots)])
 
 # -------------------- Camera, lights, ground --------------------
 def aim(obj, point):
