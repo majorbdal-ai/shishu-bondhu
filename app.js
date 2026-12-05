@@ -88,12 +88,26 @@ function startInteraction() {
     btn.style.display = 'none';
     speak("সুস্বাগতম বন্ধু! আমি তোমার বন্ধু। আমি শুনছি, কিছু বলো!");
 
-    // Hit detection logic
+    // Hit detection logic - Improved
     robot.onclick = () => {
-        const hitResponses = dialogues.আঘাত;
+        // Stop current speech/animation to prevent glitching
+        if (isSpeaking) {
+            window.speechSynthesis.cancel();
+            isSpeaking = false;
+        }
+
+        const hitResponses = dialogues.hit_dialogues;
+        const hitAnims = dialogues.hit_animations;
+        
         const response = hitResponses[Math.floor(Math.random() * hitResponses.length)];
+        const anim = hitAnims[Math.floor(Math.random() * hitAnims.length)];
+        
         box.innerText = response;
         if (recognition) recognition.stop();
+        
+        // Trigger specific hit animation
+        robot.setAttribute('animation-name', anim);
+        
         speak(response, true);
     };
 
@@ -101,7 +115,7 @@ function startInteraction() {
     recognition = new SpeechRecognition();
     recognition.lang = 'bn-BD';
     recognition.continuous = true;
-    recognition.interimResults = false;
+    recognition.interimResults = true; // Set to true for better sensitivity to short sounds
 
     recognition.onstart = () => {
         status.innerText = "শুনছে...";
