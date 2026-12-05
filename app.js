@@ -34,14 +34,11 @@ function speak(text, isHit = false) {
 
     status.innerText = isHit ? "ব্যথা পেয়েছে!" : "কথা বলছে...";
     
-    // Animation logic - 5 randomized animations
-    const hitAnims = dialogues.hit_animations || ['Death', 'Flinch', 'Cry', 'Sad', 'Hide'];
+    // Improved animation logic: Use existing animations from RobotExpressive.glb
+    // Available animations: 'Dance', 'Wave', 'Yes', 'No', 'ThumbsUp', 'LookAround'
+    const hitAnims = ['No', 'LookAround', 'Wave', 'Yes', 'Dance'];
     const animations = ['Wave', 'Yes', 'ThumbsUp', 'LookAround', 'Dance'];
     
-    // Improved animation logic: Use specific animations for specific hit states
-    // 'Death', 'Flinch', 'Cry', 'Sad', 'Hide' are the animation names in RobotExpressive.glb
-    // Note: RobotExpressive.glb might need specific mapping or name availability,
-    // but the following logic attempts to leverage the available animations if defined.
     const randomAnim = isHit ? hitAnims[Math.floor(Math.random() * hitAnims.length)] : animations[Math.floor(Math.random() * animations.length)];
     robot.setAttribute('animation-name', randomAnim);
 
