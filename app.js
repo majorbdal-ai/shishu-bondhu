@@ -101,16 +101,8 @@ function startInteraction() {
             isSpeaking = false;
         }
 
-        const hitResponses = dialogues.hit_dialogues;
         const hitAnims = dialogues.hit_animations;
-        
-        const response = hitResponses[Math.floor(Math.random() * hitResponses.length)];
         const anim = hitAnims[Math.floor(Math.random() * hitAnims.length)];
-        
-        box.innerText = response;
-        if (recognition) recognition.stop();
-        
-    // Trigger specific hit animation
     console.log("Triggering hit animation:", anim);
     // Reset animation to ensure new one plays
     robot.setAttribute('animation-name', '');
@@ -118,7 +110,10 @@ function startInteraction() {
         robot.setAttribute('animation-name', anim);
     }, 10);
         
-        speak(response, true);
+    // Use the specific hit dialogue based on animation
+    const response = dialogues.hit_dialogues[anim][Math.floor(Math.random() * dialogues.hit_dialogues[anim].length)];
+    box.innerText = response;
+    speak(response, true, anim);
     };
 
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
