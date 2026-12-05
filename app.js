@@ -21,7 +21,7 @@ async function init() {
 }
 
 // Optimized speak function for more natural voice
-function speak(text, isHit = false) {
+function speak(text, isHit = false, overrideAnim = null) {
     if (isSpeaking) {
         window.speechSynthesis.cancel();
         isSpeaking = false;
@@ -39,11 +39,15 @@ function speak(text, isHit = false) {
     const hitAnims = ['No', 'LookAround', 'Wave', 'Yes', 'Dance'];
     const animations = ['Wave', 'Yes', 'ThumbsUp', 'LookAround', 'Dance'];
     
-    const randomAnim = isHit ? hitAnims[Math.floor(Math.random() * hitAnims.length)] : animations[Math.floor(Math.random() * animations.length)];
+    let animationToPlay = overrideAnim;
+    if (!animationToPlay) {
+        animationToPlay = isHit ? hitAnims[Math.floor(Math.random() * hitAnims.length)] : animations[Math.floor(Math.random() * animations.length)];
+    }
+    
     // Reset animation to ensure new one plays
     robot.setAttribute('animation-name', '');
     setTimeout(() => {
-        robot.setAttribute('animation-name', randomAnim);
+        robot.setAttribute('animation-name', animationToPlay);
     }, 10);
 
     const utterance = new SpeechSynthesisUtterance(text);
@@ -101,14 +105,11 @@ function startInteraction() {
             isSpeaking = false;
         }
 
-        const hitAnims = dialogues.hit_animations;
-        const anim = hitAnims[Math.floor(Math.random() * hitAnims.length)];
+    const hitAnims = dialogues.hit_animations;
+    const anim = hitAnims[Math.floor(Math.random() * hitAnims.length)];
     console.log("Triggering hit animation:", anim);
-    // Reset animation to ensure new one plays
-    robot.setAttribute('animation-name', '');
-    setTimeout(() => {
-        robot.setAttribute('animation-name', anim);
-    }, 10);
+    // Directly set animation without complex resets
+    robot.setAttribute('animation-name', anim);
         
     // Use the specific hit dialogue based on animation
     const response = dialogues.hit_dialogues[anim][Math.floor(Math.random() * dialogues.hit_dialogues[anim].length)];
