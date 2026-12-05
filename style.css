@@ -1,4 +1,26 @@
-body { background: #f0f8ff; text-align: center; font-family: 'Arial', sans-serif; }
-#app { margin-top: 50px; }
-#character { font-size: 100px; }
-#dialogue-box { background: white; padding: 20px; border-radius: 15px; margin: 20px auto; width: 80%; }
+body { 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+    height: 100vh; 
+    margin: 0; 
+    background-color: #f0f8ff; 
+    font-family: 'Arial', sans-serif; 
+}
+#character { 
+    font-size: 150px; 
+    cursor: pointer; 
+    transition: transform 0.3s;
+}
+#character:hover { 
+    transform: scale(1.1); 
+}
+#dialogue-box { 
+    margin-top: 20px;
+    background: white; 
+    padding: 20px; 
+    border-radius: 15px; 
+    font-size: 24px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}

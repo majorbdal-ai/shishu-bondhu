@@ -2,16 +2,31 @@
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
-    <title>শিশুবন্ধু</title>
-    <link rel="stylesheet" href="style.css">
+    <title>শিশুবন্ধু - থ্রিডি ইন্টারঅ্যাক্টিভ</title>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+    <style>
+        body { margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; background-color: #f0f8ff; font-family: 'Arial', sans-serif; }
+        model-viewer { width: 100%; height: 70vh; background-color: #e0f2f1; border-radius: 0 0 50px 50px; }
+        #app-ui { position: absolute; bottom: 5%; width: 90%; display: flex; flex-direction: column; align-items: center; }
+        #dialogue-box { background: rgba(255, 255, 255, 0.9); padding: 25px; border-radius: 30px; font-size: 22px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 100%; margin-bottom: 20px; border: 3px solid #4db6ac; color: #00796b; }
+        #start-btn { background: #4db6ac; color: white; border: none; padding: 15px 40px; border-radius: 50px; font-size: 20px; cursor: pointer; transition: transform 0.2s; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        #start-btn:active { transform: scale(0.95); }
+    </style>
 </head>
 <body>
-    <div id="app">
-        <div id="character">😊</div>
-        <div id="dialogue-box">হ্যালো সোনা! চলো কথা বলি।</div>
-        <input type="text" id="user-input" placeholder="এখানে কিছু লেখো...">
-        <button onclick="sendMessage()">পাঠাও</button>
+    <!-- Using a hosted friendly robot model as a high-quality placeholder -->
+    <model-viewer src="https://modelviewer.dev/shared-assets/models/RobotExpressive.glb" 
+                  autoplay ar ar-modes="webxr scene-viewer" 
+                  camera-controls tone-mapping="neutral" 
+                  shadow-intensity="1" 
+                  animation-name="Dance">
+    </model-viewer>
+    
+    <div id="app-ui">
+        <div id="dialogue-box">সুস্বাগতম সোনা! আমি তোমার নতুন বন্ধু। চলো কথা বলি!</div>
+        <button id="start-btn">বন্ধুর সাথে কথা বলো</button>
     </div>
+
     <script src="app.js"></script>
 </body>
 </html>
