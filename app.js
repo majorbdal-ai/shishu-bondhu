@@ -63,9 +63,9 @@ function speak(text, isHit = false, overrideAnim = null) {
     if (selectedVoice) utterance.voice = selectedVoice;
     
     utterance.lang = 'bn-BD';
-    // Slightly more child-friendly pitch and rate - adjust rate for clarity
-    utterance.pitch = isHit ? 1.0 : 1.1; 
-    utterance.rate = isHit ? 0.6 : 0.7; // Reduced rate even more for maximum clarity
+    // Natural child-friendly voice parameters
+    utterance.pitch = 1.1; 
+    utterance.rate = 0.8; // Increased rate slightly for natural flow
 
     utterance.onend = () => {
         isSpeaking = false;
@@ -154,7 +154,8 @@ function startInteraction() {
             const currentStars = parseInt(localStorage.getItem('stars') || 0) + 1;
             localStorage.setItem('stars', currentStars);
             updateStars();
-            response = `${match.response} (তুমি ১টি স্টার পেয়েছো! ✨)`;
+            // Just speak the match response, don't mention stars in speech
+            response = match.response;
         } else {
             // Active Learning: If vague, pick a random word to teach from the database
             const categories = Object.keys(dialogues.word_database);
