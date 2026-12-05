@@ -5,20 +5,21 @@ body {
     align-items: center; 
     height: 100vh; 
     margin: 0; 
-    background-color: #e0f7fa; 
-    font-family: 'Arial', sans-serif; 
+    background: linear-gradient(135deg, #e0f7fa 0%, #ffffff 100%);
+    font-family: 'Segoe UI', sans-serif; 
     overflow: hidden;
 }
 model-viewer { 
     width: 100%; 
-    height: 60vh; 
-    margin-top: 5vh;
-    background: radial-gradient(circle, #ffffff 0%, #b2ebf2 100%);
-    border-radius: 50px;
+    height: 75vh; 
+    margin-top: 2vh;
+    background: radial-gradient(circle, #ffffff 0%, #80deea 100%);
+    border-radius: 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
 }
 #app-ui { 
     position: absolute; 
-    bottom: 2%; 
+    bottom: 3%; 
     width: 90%; 
     max-width: 500px;
     display: flex; 
@@ -28,34 +29,42 @@ model-viewer {
 }
 #status-indicator {
     font-size: 14px;
-    color: #00796b;
-    margin-bottom: 5px;
-    font-weight: bold;
+    color: #006064;
+    margin-bottom: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 #dialogue-box { 
-    background: rgba(255, 255, 255, 0.95); 
-    padding: 15px 20px; 
-    border-radius: 20px; 
-    font-size: 18px; 
+    background: rgba(255, 255, 255, 0.98); 
+    padding: 20px; 
+    border-radius: 25px; 
+    font-size: 20px; 
     text-align: center; 
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1); 
     width: 100%; 
-    margin-bottom: 10px; 
-    border: 2px solid #4db6ac; 
-    color: #004d40;
-    min-height: 50px;
+    margin-bottom: 15px; 
+    border: 3px solid #00bcd4; 
+    color: #006064;
+    min-height: 60px;
     display: flex;
     align-items: center;
     justify-content: center;
+    font-weight: 500;
 }
 #start-btn { 
-    background: #00acc1; 
+    background: linear-gradient(45deg, #00bcd4, #0097a7); 
     color: white; 
     border: none; 
-    padding: 12px 30px; 
-    border-radius: 40px; 
-    font-size: 18px; 
+    padding: 15px 40px; 
+    border-radius: 50px; 
+    font-size: 20px; 
     cursor: pointer; 
-    transition: all 0.3s; 
+    transition: transform 0.2s, box-shadow 0.2s; 
     font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+#start-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
 }
