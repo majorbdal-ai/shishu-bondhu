@@ -174,9 +174,7 @@ function startInteraction() {
         }
 
         // Generate personalized combined response
-        const interjections = ["আহা,", "ইশ,", "বাহ,", "ওহ,", "আচ্ছা,", "চলো,", "শোনো,"];
-        const responseWithInterjection = Math.random() > 0.5 ? `${interjections[Math.floor(Math.random() * interjections.length)]} ${response}` : response;
-        const combinedResponse = responseWithInterjection;
+        const combinedResponse = response;
 
         box.innerText = combinedResponse;
         recognition.stop();
