@@ -10,6 +10,19 @@
 </head>
 <body>
 <main id="app">
+    <div id="top-bar">
+        <div id="status-row">
+            <div id="status-indicator" role="status">প্রস্তুত</div>
+            <div id="star-indicator">⭐ ০</div>
+        </div>
+        <div id="controls" hidden>
+            <button id="listen-btn" type="button" class="mini" aria-label="আবার শোনো">🔊</button>
+            <button id="said-btn" type="button" class="mini ok" aria-label="আমি বলেছি">✅</button>
+            <button id="next-btn" type="button" class="mini" aria-label="পরের শব্দ">⏭</button>
+            <button id="stop-btn" type="button" class="mini stop" aria-label="থামো">⏸</button>
+        </div>
+    </div>
+
     <model-viewer id="robot"
                   alt="শিশুবন্ধু রোবট বন্ধু"
                   src="https://modelviewer.dev/shared-assets/models/RobotExpressive.glb"
@@ -26,19 +39,9 @@
     </section>
 
     <div id="dialogue-box" aria-live="polite">হ্যালো বন্ধু! নিচের বাটনে চাপ দাও, চলো শব্দ বলার খেলা খেলি!</div>
-    <div id="status-indicator" role="status">প্রস্তুত</div>
     <div id="hint" role="status"></div>
 
     <button id="start-btn" type="button" class="big">▶ খেলা শুরু করো</button>
-
-    <div id="controls" hidden>
-        <button id="listen-btn" type="button" class="round" aria-label="আবার শোনো"><span>🔊</span>শোনো</button>
-        <button id="said-btn" type="button" class="round ok" aria-label="আমি বলেছি"><span>✅</span>বলেছি</button>
-        <button id="next-btn" type="button" class="round" aria-label="পরের শব্দ"><span>⏭</span>পরের</button>
-        <button id="stop-btn" type="button" class="round stop" aria-label="থামো"><span>⏸</span>থামো</button>
-    </div>
-
-    <div id="star-indicator">⭐ ০</div>
     <p id="heard"></p>
 
     <details id="parents">

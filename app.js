@@ -32,7 +32,9 @@ const ANIM_ALIASES = {
     Dance:    ['Dance', 'Idle_Gentle_Sway'],
     Wave:     ['Wave', 'Wave_Greeting'],
     Yes:      ['Yes', 'Wave_Greeting'],
-    ThumbsUp: ['ThumbsUp', 'Wave_Greeting']
+    ThumbsUp: ['ThumbsUp', 'Wave_Greeting'],
+    Cry:      ['No', 'Idle_Gentle_Sway'],
+    Fall:     ['Sitting', 'Idle']
 };
 const HAPPY_ANIMS = ['Dance', 'ThumbsUp', 'Wave', 'Yes'];
 
@@ -93,9 +95,20 @@ function showWordCard(wd) {
 function resolveAnim(name) {
     const robot = $('robot');
     const avail = (robot && robot.availableAnimations) || [];
-    const candidates = ANIM_ALIASES[name] || [name];
-    if (!avail.length) return candidates[0];
-    return candidates.find((c) => avail.includes(c)) || null;
+    
+    // নতুন এনিমেশন নামগুলো যোগ করা হলো এবং ম্যাপ করা হলো
+    const mapping = {
+        'Dance': 'Dance',
+        'ThumbsUp': 'ThumbsUp',
+        'Wave': 'Wave',
+        'Yes': 'Yes',
+        'Cry': 'Idle', // কান্না হিসেবে Idle বা সোজা হয়ে থাকা
+        'Fall': 'Idle'          // পড়ে যাওয়ার বদলে Idle বা স্থির হয়ে থাকা
+    };
+
+    const target = mapping[name] || name;
+    if (avail.includes(target)) return target;
+    return avail[0] || 'Idle';
 }
 function playAnim(name) {
     const robot = $('robot');
@@ -111,8 +124,10 @@ function loadVoices() {
     if (!('speechSynthesis' in window)) return;
     const voices = window.speechSynthesis.getVoices();
     if (!voices.length) return;
+    // একদম ফিক্সড নারী কন্ঠ জোর করে সেট করা
     const bn = voices.filter((v) => /^bn/i.test(v.lang));
-    selectedVoice = bn.find((v) => /female|girl|mitra|nabanita|tanishaa/i.test(v.name)) || bn[0] || null;
+    // নাম দিয়ে জোর করে খোঁজা, নাহলে প্রথম বাংলা ভয়েস
+    selectedVoice = bn.find((v) => /female|girl|mitra|nabanita|tanishaa|google|samantha/i.test(v.name)) || bn[0] || null;
     if (started && !selectedVoice) {
         setHint('এই ডিভাইসে বাংলা ভয়েস পাওয়া যায়নি। ফোনের Text-to-speech সেটিংসে বাংলা ভয়েস ইনস্টল করো।');
     }
@@ -309,7 +324,9 @@ function onNext() {
 }
 function onTouch() {
     userActive();
-    speak(pick(lines('touch')), { anim: pick(HAPPY_ANIMS) });
+    // রেন্ডমলি নাচবে, কাঁদবে বা পড়ে যাবে! 
+    const anims = ['Dance', 'ThumbsUp', 'Wave', 'Yes', 'Cry', 'Fall']; 
+    speak(pick(lines('touch')), { anim: pick(anims) });
 }
 
 // ---------- শুরু / থামা ----------
