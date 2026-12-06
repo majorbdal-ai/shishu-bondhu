@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#e0f7fa">
+    <title>শিশুবন্ধু — শব্দ বলার খেলা</title>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+    <model-viewer id="robot"
+                  alt="শিশুবন্ধু রোবট বন্ধু"
+                  src="https://modelviewer.dev/shared-assets/models/RobotExpressive.glb"
+                  autoplay camera-controls disable-zoom disable-pan
+                  tone-mapping="neutral" shadow-intensity="1.5"
+                  environment-image="neutral" exposure="1.1"
+                  animation-name="Idle">
+    </model-viewer>
+
+    <section id="card" aria-live="polite">
+        <div id="card-emoji" aria-hidden="true">👋</div>
+        <div id="card-word">শিশুবন্ধু</div>
+        <div id="card-parts"></div>
+    </section>
+
+    <div id="dialogue-box" aria-live="polite">হ্যালো বন্ধু! নিচের বাটনে চাপ দাও, চলো শব্দ বলার খেলা খেলি!</div>
+    <div id="status-indicator" role="status">প্রস্তুত</div>
+    <div id="hint" role="status"></div>
+
+    <button id="start-btn" type="button" class="big">▶ খেলা শুরু করো</button>
+
+    <div id="controls" hidden>
+        <button id="listen-btn" type="button" class="round" aria-label="আবার শোনো"><span>🔊</span>শোনো</button>
+        <button id="said-btn" type="button" class="round ok" aria-label="আমি বলেছি"><span>✅</span>বলেছি</button>
+        <button id="next-btn" type="button" class="round" aria-label="পরের শব্দ"><span>⏭</span>পরের</button>
+        <button id="stop-btn" type="button" class="round stop" aria-label="থামো"><span>⏸</span>থামো</button>
+    </div>
+
+    <div id="star-indicator">⭐ ০</div>
+    <p id="heard"></p>
+
+    <details id="parents">
+        <summary>অভিভাবকের জন্য</summary>
+        <ul>
+            <li>এটি ৫–৭ বছরের যে শিশুরা এখনও স্পষ্ট কথা বলতে শিখছে, তাদের শব্দ বলার অনুশীলনের খেলা। কোনো ভুল বা ব্যর্থতা দেখানো হয় না; যেকোনো চেষ্টায় উৎসাহ দেওয়া হয়।</li>
+            <li>মাইক ঠিকমতো না বুঝলে <b>✅ বলেছি</b> বাটন আপনি চাপতে পারেন। কথা না বললেও <b>🔊 শোনো</b> আর <b>⏭ পরের</b> দিয়ে খেলা চলে।</li>
+            <li>গোপনীয়তা: Chrome-এ কথা চিনতে ভয়েস Google-এর সার্ভারে যেতে পারে। অ্যাপ কোনো তথ্য নিজে জমা বা পাঠায় না। স্টার ও শেখা শব্দ শুধু এই ডিভাইসের ব্রাউজারে থাকে।</li>
+            <li>এটি স্পিচ থেরাপির বিকল্প নয়। শিশুর কথা বলায় উদ্বেগ থাকলে স্পিচ-ল্যাঙ্গুয়েজ থেরাপিস্ট বা শিশু চিকিৎসকের পরামর্শ নিন।</li>
+        </ul>
+    </details>
+</main>
+<noscript>এই অ্যাপ চালাতে JavaScript চালু করতে হবে।</noscript>
+<script src="app.js" defer></script>
+</body>
+</html>
