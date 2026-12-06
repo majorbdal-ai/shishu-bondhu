@@ -1,3 +1,4 @@
+/* Created by BCF Shamim with Elysia AI */
 'use strict';
 /*
  * শিশুবন্ধু — ৫–৭ বছরের, স্পষ্ট কথা বলতে শিখছে এমন শিশুদের শব্দ-বলার খেলা।
