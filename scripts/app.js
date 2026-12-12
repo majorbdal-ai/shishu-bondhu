@@ -641,7 +641,7 @@ function burst() {
 // ---------- ইনিশ ----------
 async function init() {
     try {
-        const res = await fetch('dialogues.json');
+        const res = await fetch('data/dialogues.json');
         if (!res.ok) throw new Error(res.status);
         dialogues = Object.assign({}, FALLBACK, await res.json());
     } catch (e) {
