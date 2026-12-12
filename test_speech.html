@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <title>Speech Test</title>
+</head>
+<body>
+    <button onclick="testSpeech()">Test Speech</button>
+    <div id="output"></div>
+    <script>
+        function testSpeech() {
+            const synth = window.speechSynthesis;
+            const voices = synth.getVoices();
+            console.log('Voices available:', voices.length);
+            voices.forEach((v, i) => console.log(i, v.name, v.lang));
+            if (!voices || voices.length === 0) {
+                document.getElementById('output').innerText = 'No voices available';
+                return;
+            }
+            const utterance = new SpeechSynthesisUtterance('ওহো! পায়ে টোকা! লাফ দিই!');
+            // Try Bengali voice
+            const bnVoices = voices.filter(v => /^bn([_-]|$)/i.test(v.lang));
+            if (bnVoices.length) {
+                utterance.voice = bnVoices[0];
+                utterance.lang = 'bn-BD';
+            }
+            synth.speak(utterance);
+            document.getElementById('output').innerText = 'Speaking...';
+        }
+    </script>
+</body>
+</html>
