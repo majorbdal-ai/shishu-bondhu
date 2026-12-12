@@ -1,47 +1,50 @@
-# শিশুবন্ধু (Shishu Bondhu)
+# Shishu Bondhu
 
-৫–৭ বছরের যে শিশুরা এখনও স্পষ্ট করে কথা বলতে শিখছে, তাদের জন্য বাংলা শব্দ-বলার খেলা। রোবট বন্ধু একটি শব্দ ছবির সাথে ধীরে বলে, শিশু বলার চেষ্টা করে, আর রোবট সবসময় উৎসাহ দেয়।
+A Bengali speech practice game for children aged 5–7 who are still learning to speak clearly. A robot friend speaks a word along with a picture, the child tries to speak, and the robot always offers encouragement.
 
-## খেলার নিয়ম
-- রোবট শব্দ বলে (বড় অক্ষর + ছবি + ভাঙা উচ্চারণ, যেমন "পা · খি")। কথা ধীরে বলা হয়।
-- শিশু যেকোনো চেষ্টা করলে উৎসাহ পায়। **"ভুল" কখনো বলা হয় না।**
-- ঠিক বললে ⭐⭐ ও নতুন শব্দ। কাছাকাছি হলে "প্রায় হয়ে গেছে"। একই শব্দে ৩ বার চেষ্টা করলে নরমভাবে পরের শব্দে যায়, চেষ্টার জন্য ⭐।
-- চুপ থাকলে তাড়া দেয় না; ১২ সেকেন্ড পর আস্তে মনে করায়, তারপর বিশ্রামে যায়।
-- রোবটে স্পর্শ করলে সে ঢেউ-ঝিলিকসহ প্রতিক্রিয়া দেখায়, মাথা/পেট/হাত/পায়ে আলাদা প্রতিক্রিয়া হয়। টানলে বা লম্বা চাপলেও আলাদা প্রতিক্রিয়া আছে।
-- কিছুক্ষণ নিষ্ক্রিয় থাকলে রোবট নিজে থেকে নাচে, লুকোচুরি খেলে, অঙ্গভঙ্গি নকল করতে বলে, হাসির খেলা করে বা বেলুন ধরার খেলা শুরু করে। অভিভাবক সেটি বন্ধ করতে পারেন।
-- 🎈 বেলুন ধরো: ছয়টি বেলুন ধরলে ৩টি ⭐; ১৮ সেকেন্ডে শেষ না হলে উৎসাহমূলক বার্তা।
+## Rules of Play
+- The robot speaks words (capital letters + picture + broken pronunciation, e.g., "Pa · khi"). Speech is spoken slowly.
+- The child receives encouragement for any attempt. **"Wrong" is never said.**
+- If correct, ⭐⭐ and a new word are given. If close, "Almost there!" is said. If tried 3 times on the same word, it gently moves to the next word, giving ⭐ for the effort.
+- It does not rush if silent; after 12 seconds, it gently reminds, then goes to rest.
+- When you touch the robot, it reacts with ripples and sparkles, with different reactions for head/belly/hand/feet. Pulling or long-pressing also triggers different reactions.
+- If inactive for a while, the robot dances, plays peek-a-boo, asks to mimic gestures, plays laughing games, or starts a balloon-popping game. Parents can turn this off.
+- 🎈 Catch Balloons: Catching six balloons earns 3 ⭐; if not finished in 18 seconds, an encouraging message is shown.
 
-## অভিভাবকদের জন্য
-- অভিভাবকের বাটন (🔊 শোনো, ✅ বলেছি, ⏭ পরের, ⏸ থামো) ছোট ও ঝাপসা করা আছে, যাতে শিশু সহজে না চাপে। অভিভাবক চাপতে পারেন; স্পর্শ বা ফোকাস করলে বাটন স্পষ্ট হয়।
-- মাইক কাজ না করলেও বাটন দিয়ে খেলা যায়।
-- বাংলা ভয়েস না থাকলে: ফোনের Settings → Text-to-speech এ বাংলা ভয়েস ইনস্টল করো। অ্যাপের ভেতরে বাংলা ভয়েস বেছে নেওয়া ও পরীক্ষা করার সুবিধা আছে।
-- Chrome-এ কথা চিনতে ভয়েস Google-এর সার্ভারে যেতে পারে; অ্যাপ নিজে কিছু জমা বা পাঠায় না।
-- এটি স্পিচ থেরাপির বিকল্প নয়। কথা বলায় উদ্বেগ থাকলে স্পিচ-ল্যাঙ্গুয়েজ থেরাপিস্ট বা শিশু চিকিৎসকের পরামর্শ নিন।
+## For Parents
+- Parent buttons (🔊 Listen, ✅ Said, ⏭ Next, ⏸ Stop) are small and faded, so the child doesn't press them easily. Parents can press them; they become clear when touched or focused.
+- You can play even if the microphone doesn't work.
+- If Bengali voice is missing: Install Bengali voice in phone Settings → Text-to-speech. There is a feature within the app to select and test Bengali voices.
+- Voice recognition in Chrome may go to Google's servers; the app itself does not collect or send data.
+- This is not a substitute for speech therapy. If you have concerns about the child's speech, consult a speech-language therapist or pediatrician.
 
-## চালানোর নিয়ম
-1. জিপ খুলে **ভেতরের সব ফাইল** (ফোল্ডারের নাম নয়) GitHub repo-র root-এ আপলোড করো।
-2. Settings → Pages → Branch `main`, folder `/ (root)` → Save।
-3. `https://` লিংক Android/কম্পিউটারের **Chrome**-এ খোলো, মাইকের অনুমতি দাও।
+## Live Demo
+Check out the live game here: [https://majorbdal-ai.github.io/shishu-bondhu/](https://majorbdal-ai.github.io/shishu-bondhu/)
 
-লোকাল পরীক্ষা: `python3 -m http.server 8000` চালিয়ে `http://localhost:8000` খোলো।
+## Running Instructions
+1. Upload **all files inside** (not the folder) to the GitHub repo root.
+2. Settings → Pages → Branch `main`, folder `/ (root)` → Save.
+3. Open the `https://` link in **Chrome** on Android/PC and grant microphone permissions.
 
-**নোট:** রোবটের মডেল (RobotExpressive.glb) ও model-viewer লাইব্রেরি ইন্টারনেট থেকে লোড হয়। তাই অফলাইনে রোবট দেখাবে না; খেলার বাকি অংশ চলে।
+Local testing: Run `python3 -m http.server 8000` and open `http://localhost:8000`.
 
-## শব্দ ও সংলাপ বদলানো
-সব লেখা `dialogues.json`-এ থাকে:
-- `words`: শব্দের তালিকা। নতুন শব্দ যোগ করতে `{ "w": "শব্দ", "e": "😀", "p": ["ভাঙা","অংশ"] }` লেখো। তালিকা সহজ থেকে কঠিন ক্রমে রাখো।
-- `praise`, `close`, `attempt`, `skip`, `wait`, `touch`, `goodbye`: উৎসাহ ও প্রতিক্রিয়ার বাক্য।
-- `idle_bits`: রোবট নিজে থেকে যা বলে ও করে (নাচ, লুকোচুরি, নকল, হাসি, বেলুন)। `game: "balloons"` থাকলে সেই সংলাপে বেলুনের খেলা শুরু হয়।
+**Note:** The robot's model (RobotExpressive.glb) and model-viewer library load from the internet, so the robot will not show offline, but the rest of the game will work.
 
-## ফাইল
-| ফাইল | কাজ |
+## Changing Words and Dialogues
+All text is in `dialogues.json`:
+- `words`: List of words. To add a new word, write `{ "w": "word", "e": "😀", "p": ["broken","part"] }`. Keep the list in order from easy to difficult.
+- `praise`, `close`, `attempt`, `skip`, `wait`, `touch`, `goodbye`: Encouragement and response sentences.
+- `idle_bits`: What the robot says and does on its own (dancing, peek-a-boo, mimicking, laughing, balloons). If `game: "balloons"` is present, the balloon game starts with that dialogue.
+
+## Files
+| File | Function |
 |---|---|
-| `index.html`, `style.css` | পেজ, বড় রোবট ও বড়-বাটন/ঝাপসা-বাটন ডিজাইন, স্পর্শের ঢেউ |
-| `app.js` | খেলার লজিক, কথা বোঝা, স্টার, স্পর্শ, বেলুন খেলা |
-| `dialogues.json` | শব্দ ও সব সংলাপ |
-| `blender_companion_character.py` | নিজস্ব ক্যারেক্টার বানানোর Blender স্ক্রিপ্ট (ঐচ্ছিক, Blender-এ চালাতে হয়) |
-| `main.py` | আলাদা টার্মিনাল ডেমো, ওয়েব অ্যাপে লাগে না |
-| `test_speech.html` | ব্রাউজারে কথা চেনা পরীক্ষার পেজ |
+| `index.html`, `css/style.css` | Page, large robot and large-button/faded-button design, touch ripples |
+| `scripts/app.js` | Game logic, speech recognition, stars, touch, balloon game |
+| `data/dialogues.json` | Words and all dialogues |
+| `scripts/blender_companion_character.py` | Blender script for creating custom characters (optional, run in Blender) |
+| `scripts/main.py` | Separate terminal demo, not used in web app |
+| `test_speech.html` | Page for testing speech recognition in the browser |
 
-## অধিকার
-অ্যাপের CSS ও JavaScript এই প্রকল্পের জন্য লেখা। রিমোট রোবট মডেল ও model-viewer লাইব্রেরির নিজস্ব লাইসেন্স প্রযোজ্য।
+## Credits
+The app's CSS and JavaScript were written for this project. The remote robot model and model-viewer library are subject to their own licenses.
